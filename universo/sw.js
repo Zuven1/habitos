@@ -1,5 +1,5 @@
 /* guarda el juego en el móvil para que abra sin internet; si hay conexión, siempre usa la última versión */
-const V = 'universo-vivo-2.3';
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(['./', 'app.webmanifest', 'icono-192.png', ...['sim', 'cosmos', 'life', 'body', 'especies', 'relieve', 'verde', 'terra', 'cueva', 'fauna', 'fenom', 'hierba', 'cabina', 'ship', 'manos', 'cuerpo', 'cosas', 'craft', 'agujero', 'sonido', 'lazo', 'nave', 'net', 'coop', 'app', 'pc'].map(n => n + '.js'), ...[400, 500, 700, 800].map(w => 'letra/' + w + '.woff2')]))); });
+const V = 'universo-vivo-2.4';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(['./', 'app.webmanifest', 'icono-192.png', 'juego.js', ...[400, 500, 700, 800].map(w => 'letra/' + w + '.woff2')]))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('universo-vivo-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return; e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(V).then(q => q.put(e.request, c)); } return r; }).catch(() => caches.open(V).then(q => q.match(e.request, { ignoreSearch: true })).then(r => r || caches.open(V).then(q => q.match('./'))))); });
